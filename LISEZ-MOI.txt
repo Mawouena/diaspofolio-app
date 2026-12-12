@@ -1,0 +1,17 @@
+DiaspoFolio MVP 0.1 : mettre l'application en ligne avec GitHub Pages
+
+1. Sur un ordinateur, connectez-vous à github.com (compte Mawouena).
+2. Bouton "+" en haut à droite, "New repository". Nom : diaspofolio-app. Visibilité : Public. "Create repository".
+3. Sur la page du dépôt vide, cliquez "uploading an existing file".
+4. Décompressez le zip, puis glissez TOUS les fichiers du dossier (pas le dossier lui-même). "Commit changes".
+5. Onglet "Settings", menu "Pages". Source : "Deploy from a branch". Branch : main, dossier / (root). "Save".
+6. Attendez 1 à 3 minutes. L'adresse sera : https://mawouena.github.io/diaspofolio-app/
+
+Sur Android (Chrome) : ouvrir l'adresse, menu à trois points, "Installer l'application" ou "Ajouter à l'écran d'accueil".
+Sur iPhone (Safari) : ouvrir l'adresse, bouton Partager, "Sur l'écran d'accueil".
+
+Personnaliser le prix et le contact : dans index.html, chercher "const CONFIG" et remplir price et contact.
+Après une modification de index.html, changer aussi le texte après "diaspofolio-" à la première ligne de sw.js,
+sinon les téléphones gardent l'ancienne version.
+
+Ne mettez JAMAIS le fichier des codes d'activation dans le dépôt.
