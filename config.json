@@ -1,0 +1,22 @@
+{
+ "prix": "",
+ "contact": "",
+ "liens": {
+  "groupe": "",
+  "chaine": "",
+  "facebook": "",
+  "instagram": "",
+  "tiktok": "",
+  "linkedin": ""
+ },
+ "entraide": {
+  "url": "",
+  "cle": "",
+  "contactWhatsApp": "",
+  "formulaire": ""
+ },
+ "recompense": {
+  "points": 200,
+  "reduction": 10
+ }
+}
