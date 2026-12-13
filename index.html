@@ -95,6 +95,33 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:448px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:30;font-size:14px;font-weight:600}
 .steps{display:flex;gap:6px}.steps i{height:5px;flex:1;border-radius:9px;background:var(--line)}.steps i.on{background:var(--accent)}
 .sign{font:600 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.dcard{--c1:#414A60;--c2:#262D40;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:100%;aspect-ratio:1.586;border-radius:18px;padding:14px 16px 10px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;text-align:left;box-shadow:0 8px 20px rgba(10,16,40,.22);overflow:hidden;overflow:clip;flex:0 0 auto}
+.dcard::after{content:"";position:absolute;right:-46px;top:-46px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.07)}
+.t-sejour{--c1:#1C6A68;--c2:#0F3E47}.t-autoent{--c1:#962C3D;--c2:#541322}.t-passeport{--c1:#17573F;--c2:#092B20}.t-consulaire{--c1:#2C6B45;--c2:#153B29}.t-bancaire{--c1:#2A3563;--c2:#0D1228}.t-visa{--c1:#5E3F92;--c2:#33204F}.t-assurance{--c1:#1D5E93;--c2:#0F3453}.t-scolaire{--c1:#8C4C12;--c2:#4F2807}.t-permis{--c1:#7D3C65;--c2:#461F38}.t-diplome{--c1:#645944;--c2:#383123}
+.cflag{position:absolute;left:0;right:0;top:0;height:5px}
+.f-MA{background:linear-gradient(90deg,#C1272D 0 72%,#1F8A50 72%)}.f-TG{background:linear-gradient(90deg,#1F8A50 0 34%,#F4C430 34% 67%,#C8313A 67%)}
+.cissuer{font:600 11.5px var(--body);letter-spacing:.13em;text-transform:uppercase;opacity:.92;overflow-wrap:anywhere}
+.t-bancaire .cissuer{font:700 18px var(--display);letter-spacing:.02em}
+.ctitle{font:700 19px/1.15 var(--display)}
+.calias{font-size:14px;opacity:.85;overflow-wrap:anywhere}
+.chipset{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#F3D78A,#B8892B);flex:0 0 auto}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;position:relative;z-index:1}
+.cgrid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.cgrid small,.cfoot{font-size:10.5px;opacity:.78;text-transform:uppercase;letter-spacing:.06em}
+.cgrid small{display:block}.cgrid b{font-size:14px;font-variant-numeric:tabular-nums}
+.cdays{text-align:right}.cdays b{font:700 30px/1 var(--display)}
+.cbar{height:5px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}.cbar i{display:block;height:100%;background:#fff;border-radius:9px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cstat{background:#fff;border-radius:99px;padding:2px 9px;font-weight:700;opacity:1;white-space:nowrap}
+.cstat.ok{color:#0F6A45}.cstat.warn{color:#8A4F00}.cstat.crit{color:#A8201A}.cstat.filed{color:#2F3CB5}
+.wallet{display:flex;flex-direction:column;gap:14px}
+.mini{flex:0 0 auto;scroll-snap-align:start;flex-direction:column;align-items:flex-start;gap:0;width:128px;padding:10px 12px;border:0;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-size:12.5px}
+.mini b{font:700 22px var(--display)}.mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mini[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.piece{display:flex;gap:6px;align-items:flex-start;border-bottom:1px solid var(--line)}.piece .check{flex:1;border:0;min-width:0}
+.piece button{min-height:38px;padding:4px 10px;border:0;background:transparent;color:var(--crit)}
+.addline{display:flex;gap:8px}.addline input{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (prefers-reduced-motion:no-preference){.arc{animation:draw .9s ease-out}@keyframes draw{from{stroke-dasharray:0 1000}}}
 </style>
 </head>
@@ -109,8 +136,7 @@ const CONFIG = {
   price: "",          // ex. "50 DH par an"
   contact: "",        // ex. "WhatsApp +212 6 00 00 00 00"
   freeDocs: 2,
-  premiumDays: 365,
-  codeHashes: ["2c143e84a259e702bb870e3415043612", "f666548ebcb099112af40c644caaa641", "50bc533797cfa7b2e114524b84c004ea", "1ce7b317faf797cd112f564eb342a4fc", "96d82b00cb5c1ca244634b347944934a", "9cc2bb845ffe6ef16bb15f60c022b220", "26af1044c21f530a6f8cd937d9201c9c", "0d9ef8e79547f0f87254c8e67843dc13", "b04d4a543e9a9f3982d9376d1eb1e818", "7e94a43eaf9a9ff09d7ce427c546531a", "81b27bc7d7e3e1d612e584e68564208d", "d1bdbb3172759f0b34f6e2c4f0169251", "d22ca7bbdf3e53d025e8fb8fe6f88d3c", "1cef9aee8aea99b7ef18ebb70b6b38f3", "e293750ad8ef0e2220b61b979a203b9d", "678145d696b1753f0abf48e7d2f9f24f", "decd5528823a7e6104fd8baf6cd5db6e", "ea8c29036271069309ae69b2a71ea104", "1ec186c0a459aa57187f2e15e11d6a1a", "78c0117f50fa2afabda45ae7a507bd7a", "e5507270c5abfb643d989887c6e22b90", "9b7d07a89e8fdfbd19515c313cfe54d4", "5b0188bdc741cfaf00af1308dd20dddb", "a88b6c7558cc3c3d894c9c335f12a521", "79a1346612bc99e9c3e041a8a0028e71", "a954a40853febf0fe928402f74ff4096", "4981794fe30d216240b814da2d0fdc98", "a41a20ae91eb40b0d130b3728fe9e343", "fe0d5d52d790779bb52ba0007e3b9749", "4f475fafc0f33b160563f542454451e6", "235c2882be213ae49b0b0c3d93d5f8de", "2ba8f7ede26537732329905e852bcb0e", "2e2429ec3e0bef9b4e1f5633fef341d1", "de451415858b437df73d88a375c92e38", "e15eb5eb715f4c849e0fad05c846de8e", "3bb1d22979c9d78a9f9e14a587dbdeaa", "75a8686c13c132402f4b423412630ea8", "a1aca5fdb5edcb9629f610dcff856902", "01a9d09dc0262246970d0c343b1a9406", "03db670312d3b1151f78fd743ba1dd40", "66e6bba1923445d08ded1dc0c8b13f35", "acbd26dc143de97f2a578e76f1cb9743", "cf9d3d2458ce7ec4da139b7d7308e6dd", "acde3c0381e6ebb5f667c9e2fcac0fda", "09705345a4b1220de5d5849810bc602e", "c10b092569bf208aa17bed2503b11501", "7f495c3d612217e51395b77d0db38997", "e0b12a7a125a20a2e2694b3e703e5314", "769bb106ec616c30813c2675db520533", "f0b3f38bbf8f503db7f5a9eb160c1634", "343900906b5e630303ca8084a7168cb7", "a5821d04f952dd04112242ec5c61e89a", "91c240af1e85afed8f6bb947f6c9bfd6", "b24118f998a0480f0dba3cdd4581a418", "e99001b1a20a5761dc548055a9b696aa", "60012d0161b9565b1b525d8f255102cf", "04836d82efab70377efd9bbf318370ac", "ae3b9ab327fd63fc7b73ab243f49c3ce", "78e202a37b95bdbc41e8b1b6c8e5e379", "d9c9c9dd83389f5b6a0357a091d24617", "54dae025adcd4151f14f55f779a1e4d0", "b178498986ca34c1f7b2955a2bcf9be0", "8d5f2589e13ad489b198e74a9961aa45", "f59ba13b8e8f7da4788187e05bbd39f8", "52693a1f1741944fc0022444b2a0a2c4", "46a64872a3d0437a2c92023c58dcbab6", "90de1f78877835665613aa4b927821d8", "5a03c2ccbbacb465f2bfcddade706fd3", "1596a6f75b464309bd9cb4117840df8a", "74d67c04778d6771fcfcc8b67889948d", "4ffc8fc462fde179a3ecd94e3f032f44", "55d77c30f9e2b57712d6f150f43e71dd", "70092997db93c2b0aecd08a13076a277", "c42af1579c5ddb98cd6a1fad8a22430a", "7e6af76ce95808b5f5996f3fd8ed662b", "9052a06091223e1585e88b856136d293", "f2bce84fef3afa54976fdfa7debe102b", "03dce1c4113704e866d724a739a06fdf", "d58c7e3c540fe1bd37069b55c28a58a8", "a3db516ec1133b56a85b5db0124377fd", "f8b07a8083e227110e7d3e8dcd18f5e4", "11bd389a29c2686b6e26843692543bcf", "a34a6f73e60dbbd20f6da7711f39768f", "e7da11848a372828eff47575d1bff6fe", "6c2b7615003003fad569aeece9dcd527", "74f91e81df030b552c268daf0c82bea4", "924a3bf690e0ee87bc21ee793ee11cea", "f560b552f1513a0c6fe72766b39d90bb", "b3683a74075597a97ab2373051f96aa0", "b90aced036f3eb20b5f5f9a1981455ae", "3bac43754116bf197520bb775a4192ab", "7365dfaab4056eae564a9cf1b643beac", "c4fb9941b6bac1f5dd07e1e3e3c7748e", "7afccfcba41e7196f83ed5490fd021c2", "f5668bbd85b468e5b0dd41c0fdfa1abb", "9a325b3e85e97e9b6649571f428ffa77", "ceeb7525963112a0c904540bfc0d7441", "c766423e53dcca8b226e5c7c3198ab33", "c0cbdc2777a9bbfaa7abe5139642f8fe", "4c1da215e530e5d505ef0443b1f50fde"]
+  licences: /*LICENCES*/[]   // vide dans la version installée : la liste vient de licences.json
 };
 const KEY = "diaspofolio.v1";
 
@@ -128,16 +154,23 @@ const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 
 /* ===== Types de documents ===== */
 const TYPES = {
-  sejour:     {label:"Carte de séjour (Maroc)", lead:90,  ex:"CS M.F 94", fiche:"ma-renouvellement", grace:15},
-  passeport:  {label:"Passeport", lead:180, ex:"Passeport bleu", fiche:"tg-passeport", origin:"TG"},
-  consulaire: {label:"Carte consulaire", lead:60, ex:"Consulaire M", fiche:"tg-consulaire", origin:"TG"},
-  visa:       {label:"Visa", lead:45, ex:"Visa été"},
-  assurance:  {label:"Assurance", lead:30, ex:"Assurance santé"},
-  scolaire:   {label:"Carte étudiant ou attestation d'inscription", lead:45, ex:"Inscription 2026"},
-  permis:     {label:"Permis de conduire", lead:90, ex:"Permis A"},
-  diplome:    {label:"Diplôme ou acte (sans échéance)", lead:0, ex:"Licence 2025", noExpiry:true},
-  autre:      {label:"Autre document", lead:60, ex:"Bail Agdal"}
+  sejour:     {label:"Carte de séjour (Maroc)", card:"Carte de séjour", lead:90, ex:"CS M.F 94", fiche:"ma-renouvellement", grace:15, fem:true},
+  autoent:    {label:"Carte d'auto-entrepreneur (Maroc)", card:"Carte d'auto-entrepreneur", lead:60, ex:"AE Rabat", fiche:"ma-ae", fem:true, ae:true},
+  passeport:  {label:"Passeport", card:"Passeport", lead:180, ex:"Passeport bleu", fiche:"tg-passeport", origin:"TG"},
+  consulaire: {label:"Carte consulaire", card:"Carte consulaire", lead:60, ex:"Consulaire M", fiche:"tg-consulaire", origin:"TG", fem:true},
+  bancaire:   {label:"Carte bancaire", card:"Carte bancaire", lead:60, ex:"Compte courant", bank:true, fem:true},
+  visa:       {label:"Visa", card:"Visa", lead:45, ex:"Visa été"},
+  assurance:  {label:"Assurance", card:"Assurance", lead:30, ex:"Assurance santé", fem:true},
+  scolaire:   {label:"Carte étudiant ou attestation d'inscription", card:"Carte d'étudiant", lead:45, ex:"Inscription 2026", fem:true},
+  permis:     {label:"Permis de conduire", card:"Permis de conduire", lead:90, ex:"Permis A"},
+  diplome:    {label:"Diplôme ou acte (sans échéance)", card:"Diplôme ou acte", lead:0, ex:"Licence 2025", noExpiry:true},
+  autre:      {label:"Autre document", card:"Document", lead:60, ex:"Bail Agdal"}
 };
+function defaultIssuer(type){
+  if (type === "sejour" || type === "autoent") return "Royaume du Maroc";
+  if ((type === "passeport" || type === "consulaire") && state.profile.origin === "TG") return "République Togolaise";
+  return "";
+}
 
 /* ===== Fiches (sources consultées le 12/12/2026) ===== */
 const CHECKED = "12/12/2026";
@@ -146,6 +179,9 @@ const S = {
   expats: ["Guide Expats.ma (cite la loi 02-03 et ses textes d'application)", "https://www.expats.ma/conseils-expatries/titre-de-sejour-au-maroc-expatrie", "Guide non officiel"],
   gadem: ["GADEM, guide juridique : séjour irrégulier", "http://gadem-guide-juridique.info/sejour-territoire/sanctions-penales/le-delit-de-sejour-irregulier/", "Guide associatif"],
   amb: ["Ambassade du Togo au Maroc : services consulaires", "http://media.ambassadetogo.ma/fr/71/article/43", "Institution (page ancienne)"],
+  aeExp: ["Expats.ma : devenir auto-entrepreneur en tant qu'expatrié", "https://www.expats.ma/conseils-expatries/devenir-auto-entrepreneur-au-maroc-en-tant-quexpatrie-guide-complet-2025", "Guide non officiel"],
+  aeDecl: ["Wafir.ma : échéances de déclaration (cite la DGI)", "https://wafir.ma/fr/guide/auto-entrepreneur-declaration-trimestrielle-chiffre-affaires-echeances", "Guide non officiel"],
+  aeCarte: ["Domiciliationpro : la carte d'auto-entrepreneur", "https://domiciliationpro.ma/fr/auto-entrepreneur/carte", "Guide non officiel"],
   visas: ["VisasNews : AEVM temporaire 2025-2026", "https://visasnews.com/en/morocco-electronic-travel-authorization-temporarily-introduced-for-eight-african-countries-during-afcon-2025/", "Presse spécialisée"]
 };
 const FICHES = [
@@ -161,6 +197,12 @@ const FICHES = [
   items:["Carte de séjour actuelle et sa copie","Copies du passeport en cours de validité","Formulaire de demande en 2 exemplaires","Photos d'identité récentes","Preuve de domicile (bail ou autre)","Preuve de moyens financiers","Certificat médical récent","Extrait de casier judiciaire marocain","Droit de timbre","Attestation d'inscription ou contrat de travail"],
   after:["Gardez le récépissé et renouvelez-le tous les 3 mois jusqu'à la décision.","Une absence du Maroc de plus de 6 mois rend la carte d'immatriculation périmée.","Déclarez tout changement d'adresse."],
   sources:["loi","gadem","expats"]},
+ {id:"ma-ae", country:"MA", title:"Auto-entrepreneur au Maroc", type:"autoent",
+  intro:"Les textes consultés ne fixent pas de date d'expiration pour la carte. Le statut se garde en déclarant à temps.",
+  when:["Demande en ligne sur rn.ae.gov.ma, puis dépôt du dossier à Barid Al-Maghrib dans les 30 jours.","Pour un étranger, une carte de séjour valide est obligatoire.","La carte est indiquée à 100 DH."],
+  items:["Formulaire imprimé et signé","Photocopie légalisée de la carte de séjour (recto verso)","Justificatif de domicile récent","Photo d'identité","Copie du passeport (première inscription)"],
+  after:["Déclaration trimestrielle : avant le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier, même si le chiffre d'affaires est nul.","Option mensuelle : avant la fin du mois qui suit l'encaissement.","Risques de radiation : absence de déclaration, carte de séjour expirée, plafond dépassé (200 000 DH pour les services, 500 000 DH pour le commerce et l'artisanat)."],
+  sources:["aeExp","aeDecl","aeCarte"]},
  {id:"tg-passeport", country:"TG", title:"Renouveler le passeport togolais depuis le Maroc", type:"passeport",
   intro:"Conseil DiaspoFolio : commencez 6 mois avant l'échéance.",
   when:["Le dépôt se fait sur programmation et votre présence est obligatoire pour la biométrie.","Ambassade du Togo : 23, rue Oulad Tayeb, avenue Bir Kacem, Souissi, Rabat. Tél. +212 537 65 03 87.","Tarif et délai actuels : à demander à l'ambassade."],
@@ -186,87 +228,134 @@ const QA = [
  {q:"Comment renouveler mon passeport togolais ?", k:"passeport togo togolais renouveler ambassade pieces", a:"Sur programmation à l'ambassade du Togo à Rabat, avec présence obligatoire. La fiche donne la liste des pièces.", f:"tg-passeport"},
  {q:"À quoi sert la carte consulaire ?", k:"carte consulaire immatriculation ambassade obligatoire", a:"Elle signale votre présence à l'ambassade et elle est exigée pour les autres documents consulaires. Elle est obligatoire au-delà de 3 mois de séjour.", f:"tg-consulaire"},
  {q:"Faut-il une autorisation pour venir du Togo au Maroc ?", k:"aevm visa autorisation voyage togo maroc billet", a:"L'AEVM temporaire était prévue jusqu'au 25/01/2026. La règle peut changer : vérifiez sur acces-maroc.ma avant d'acheter un billet.", f:"tg-voyage"},
- {q:"Mes données sont-elles envoyées quelque part ?", k:"donnees privees confidentialite serveur securite scan photo", a:"Non. Vos pseudos et vos dates restent dans ce navigateur. Aucun compte, aucun scan, aucun numéro de pièce.", f:null}
+ {q:"Quand déclarer en auto-entrepreneur ?", k:"auto entrepreneur declaration chiffre affaires trimestre delai impot", a:"En option trimestrielle : avant le 30 avril, le 31 juillet, le 31 octobre et le 31 janvier, même à zéro. En option mensuelle : avant la fin du mois suivant.", f:"ma-ae"},
+ {q:"La carte d'auto-entrepreneur expire-t-elle ?", k:"carte auto entrepreneur expiration validite renouveler", a:"Les textes consultés ne fixent pas de durée. Le statut peut être radié sans déclarations ou sans carte de séjour valide.", f:"ma-ae"},
+ {q:"Mes données sont-elles envoyées quelque part ?", k:"donnees privees confidentialite serveur securite scan photo", a:"Non. Vos pseudos et vos dates restent dans ce navigateur. Aucun compte, aucun scan, aucun numéro de pièce ou de carte bancaire.", f:null}
 ];
 
 /* ===== État ===== */
-const blank = () => ({v:1, profile:{res:"MA", origin:"TG", role:"etudiant", onboarded:false}, docs:[], premium:null});
-let state = blank(), storageOK = true, premiumOK = false, heroId = null, obStep = 0;
+const blank = () => ({v:2, profile:{res:"MA", origin:"TG", role:"etudiant", onboarded:false}, docs:[], premium:null});
+let state = blank(), storageOK = true, premiumOK = false, premiumExp = "", licences = CONFIG.licences, heroId = null, obStep = 0;
 
+const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
 function cleanDoc(d){
   if (!d || !TYPES[d.type] || typeof d.alias !== "string") return null;
   const t = TYPES[d.type];
-  if (!t.noExpiry && !isDate(d.expires)) return null;
-  return {id:/^[\w-]{1,40}$/.test(d.id) ? d.id : newId(), type:d.type, alias:d.alias.slice(0,32),
-    issued:isDate(d.issued) ? d.issued : "", expires:isDate(d.expires) ? d.expires : "",
+  if (!t.noExpiry && !t.ae && !isDate(d.expires)) return null;
+  return {id:/^[\w-]{1,40}$/.test(d.id) ? d.id : newId(), type:d.type, alias:str(d.alias,32), issuer:str(d.issuer,30), title:str(d.title,30),
+    issued:isDate(d.issued) ? d.issued : "", expires:isDate(d.expires) && !t.noExpiry ? d.expires : "",
     lead:Math.min(730, Math.max(0, parseInt(d.lead,10) || 0)), filed:isDate(d.filed) ? d.filed : "",
-    checks:d.checks && typeof d.checks === "object" ? d.checks : {}, demo:!!d.demo};
+    period:d.period === "M" ? "M" : "T", declared:isDate(d.declared) ? d.declared : "",
+    checks:d.checks && typeof d.checks === "object" ? d.checks : {},
+    extra:Array.isArray(d.extra) ? d.extra.filter(x => x && /^x\w{1,30}$/.test(x.id) && typeof x.text === "string").map(x => ({id:x.id, text:x.text.slice(0,80)})) : [],
+    demo:!!d.demo};
 }
 function adopt(raw){
   const s = blank();
   if (raw && raw.profile) Object.assign(s.profile, {res:raw.profile.res === "XX" ? "XX" : "MA", origin:raw.profile.origin === "XX" ? "XX" : "TG", role:String(raw.profile.role || "etudiant"), onboarded:!!raw.profile.onboarded});
   if (raw && Array.isArray(raw.docs)) s.docs = raw.docs.map(cleanDoc).filter(Boolean);
-  if (raw && raw.premium && typeof raw.premium.code === "string" && isDate(raw.premium.since)) s.premium = {code:raw.premium.code, since:raw.premium.since};
+  if (raw && raw.premium && typeof raw.premium.code === "string" && typeof raw.premium.email === "string") s.premium = {email:raw.premium.email, code:raw.premium.code};
   return s;
 }
 function load(){ try { const r = localStorage.getItem(KEY); if (r) state = adopt(JSON.parse(r)); } catch (e) { storageOK = false; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; } catch (e) { storageOK = false; } }
 const newId = () => "d" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const looksLikeNumber = v => /\d{5,}/.test(String(v).replace(/[\s.\-\/]/g,""));
 
-/* ===== Premium (codes vérifiés sur l'appareil) ===== */
-const normCode = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, "");
-async function hashCode(c){
+/* ===== Premium (licence e-mail + code, vérifiée sur l'appareil) ===== */
+const normCode = c => { const x = String(c).toUpperCase().replace(/[^A-Z0-9]/g, ""); return x.length === 18 && x.startsWith("DF") ? x.slice(2) : x; };
+const normEmail = e => String(e).trim().toLowerCase();
+async function licenceHash(email, code){
   const enc = new TextEncoder();
-  const k = await crypto.subtle.importKey("raw", enc.encode(normCode(c)), "PBKDF2", false, ["deriveBits"]);
-  const b = await crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode("diaspofolio-v1"), iterations:100000, hash:"SHA-256"}, k, 128);
+  const k = await crypto.subtle.importKey("raw", enc.encode(normEmail(email) + "|" + normCode(code)), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode("diaspofolio-v2"), iterations:100000, hash:"SHA-256"}, k, 128);
   return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,"0")).join("");
 }
-const premiumEnd = () => state.premium ? addDays(state.premium.since, CONFIG.premiumDays) : "";
+async function loadLicences(){
+  if (CONFIG.licences.length) return true;
+  try { const r = await fetch("licences.json", {cache:"no-store"}); const j = await r.json(); if (!Array.isArray(j.licences)) return false; licences = j.licences; return true; }
+  catch (e) { return false; }
+}
+const findLicence = async (email, code) => { const h = await licenceHash(email, code); return licences.find(l => l && l.h === h); };
 async function checkPremium(){
-  premiumOK = false;
-  try { if (state.premium && diff(premiumEnd(), todayStr()) >= 0) premiumOK = CONFIG.codeHashes.includes(await hashCode(state.premium.code)); } catch (e) {}
+  premiumOK = false; premiumExp = "";
+  try {
+    if (!state.premium) return;
+    const l = await findLicence(state.premium.email, state.premium.code);
+    if (l){ premiumExp = l.exp || ""; premiumOK = !l.exp || diff(l.exp, todayStr()) >= 0; }
+  } catch (e) {}
 }
 
 /* ===== Cycle de vie ===== */
+const monthEnd = (y, m) => new Date(Date.UTC(y, m, 0)).toISOString().slice(0,10);
+function deadlines(period){
+  const y = +todayStr().slice(0,4), out = [];
+  for (let a = y-2; a <= y+2; a++) for (let m = 1; m <= 12; m++) if (period === "M" || [1,4,7,10].includes(m)) out.push(monthEnd(a, m));
+  return out;
+}
+function periodName(deadline, period){
+  const y = +deadline.slice(0,4), m = +deadline.slice(5,7);
+  if (period === "M") return fmt(monthEnd(y, m-1), {month:"long", year:"numeric"});
+  const q = {4:1,7:2,10:3,1:4}[m];
+  return `${q === 1 ? "1er" : q + "e"} trimestre ${m === 1 ? y-1 : y}`;
+}
+function declaration(d){
+  const list = deadlines(d.period), today = todayStr();
+  const k = list.findIndex(x => d.declared ? x > d.declared : x >= today);
+  return {next:list[k], prev:list[k-1], after:list.slice(k), opens:list[k].slice(0,8) + "01", name:periodName(list[k], d.period)};
+}
 function info(d){
-  const t = TYPES[d.type], today = todayStr();
+  const t = TYPES[d.type], today = todayStr(), e = t.fem ? "e" : "";
   if (t.noExpiry) return {tone:"ok", label:"Archivé", days:null, big:"✓", unit:"sans échéance", frac:1, win:0, next:"Ce document n'expire pas. Pensez à la légalisation ou à l'équivalence si une démarche l'exige."};
+  if (t.ae && (!d.expires || diff(d.expires, today) > d.lead)){
+    const c = declaration(d), days = diff(c.next, today), open = today >= c.opens;
+    const frac = Math.min(1, Math.max(0, diff(today, c.prev) / diff(c.next, c.prev)));
+    const common = {days, frac, win:Math.min(1, 30 / diff(c.next, c.prev)), decl:c, big:String(Math.abs(days)), unit:days >= 0 ? "jours pour déclarer" : "jours de retard"};
+    if (days < 0) return {...common, tone:"crit", label:"En retard", next:`Déclarez sans attendre le chiffre d'affaires du ${c.name}.`};
+    if (open) return {...common, tone:days <= 10 ? "crit" : "warn", label:days <= 10 ? "Urgent" : "À déclarer", next:`Déclarez le ${c.name} avant le ${fmt(c.next)}.`};
+    return {...common, tone:"ok", label:"En règle", next:`Prochaine déclaration (${c.name}) : avant le ${fmt(c.next)}.`};
+  }
   const days = diff(d.expires, today);
   const start = d.issued && diff(d.expires, d.issued) > 0 ? d.issued : addDays(d.expires, -Math.max(365, d.lead*2));
   const total = diff(d.expires, start);
   const frac = Math.min(1, Math.max(0, diff(today, start) / total));
   const win = Math.min(1, d.lead / total);
   const prep = addDays(d.expires, -d.lead);
-  const base = {days, frac, win, prep, big:String(Math.abs(days)), unit:days >= 0 ? (days > 1 ? "jours restants" : "jour restant") : (days < -1 ? "jours depuis l'expiration" : "jour depuis l'expiration")};
+  const limit = t.grace ? addDays(d.expires, t.grace) : "";
+  const base = {days, frac, win, prep, limit, big:String(Math.abs(days)), unit:days >= 0 ? (days > 1 ? "jours restants" : "jour restant") : "jours depuis la fin"};
   if (d.filed){
     const r = d.type === "sejour" ? addDays(d.filed, 90) : "";
-    return {...base, tone:"filed", label:"Demande déposée", big:"Déposée", unit:"le " + fmt(d.filed), receipt:r,
-      next:r ? `Renouvelez votre récépissé avant le ${fmt(r)} si la carte n'est pas prête.` : "Suivez votre demande. Saisissez les nouvelles dates dès que vous recevez le document."};
+    return {...base, tone:"filed", label:t.bank ? "Demandée" : "Demande déposée", big:t.bank ? "Demandée" : "Déposée", unit:"le " + fmt(d.filed), receipt:r,
+      next:r ? `Renouvelez votre récépissé avant le ${fmt(r)} si la carte n'est pas prête.` : "Saisissez les nouvelles dates dès que vous recevez le document."};
   }
   if (days < 0){
-    const limit = t.grace ? addDays(d.expires, t.grace) : "";
-    if (limit && diff(limit, today) >= 0) return {...base, tone:"crit", label:"Expirée", limit, next:`Déposez votre demande au plus tard le ${fmt(limit)}.`};
-    return {...base, tone:"crit", label:"Expiré", next:d.type === "sejour" ? "Le délai légal est dépassé. Présentez-vous sans attendre au service des étrangers ou consultez un juriste." : "Engagez le renouvellement sans attendre."};
+    if (limit && diff(limit, today) >= 0) return {...base, tone:"crit", label:"Expiré" + e, next:`Déposez votre demande au plus tard le ${fmt(limit)}.`};
+    return {...base, tone:"crit", label:"Expiré" + e, next:t.bank ? "Demandez la nouvelle carte à votre banque." : d.type === "sejour" ? "Le délai légal est dépassé. Présentez-vous sans attendre au service des étrangers ou consultez un juriste." : "Engagez le renouvellement sans attendre."};
   }
-  const limit = t.grace ? addDays(d.expires, t.grace) : "";
-  if (days <= 30) return {...base, tone:"crit", label:"Urgent", limit, next:"Déposez votre demande sans attendre."};
-  if (days <= d.lead) return {...base, tone:"warn", label:"À préparer", limit, next:"Rassemblez les pièces dès maintenant."};
-  return {...base, tone:"ok", label:"En règle", limit, next:`Commencez à préparer le renouvellement le ${fmt(prep)}.`};
+  if (days <= 30) return {...base, tone:"crit", label:"Urgent", next:t.bank ? "Vérifiez que la nouvelle carte est prête à votre agence." : "Déposez votre demande sans attendre."};
+  if (days <= d.lead) return {...base, tone:"warn", label:t.bank ? "Expire bientôt" : "À préparer", next:t.bank ? "Demandez à votre banque comment recevoir la nouvelle carte." : "Rassemblez les pièces dès maintenant."};
+  return {...base, tone:"ok", label:"En règle", next:t.bank ? `Contactez votre banque à partir du ${fmt(prep)} si rien n'est arrivé.` : `Commencez à préparer le renouvellement le ${fmt(prep)}.`};
 }
 const rank = d => { const i = info(d); return i.days === null ? 1e6 : d.filed ? 5e5 + i.days : i.days; };
 const sorted = () => [...state.docs].sort((a,b) => rank(a) - rank(b));
 
-function milestones(d){
+function milestones(d, full){
   const t = TYPES[d.type], i = info(d), out = [];
   if (t.noExpiry) return out;
+  if (t.ae){
+    const c = declaration(d);
+    for (const x of c.after.slice(0, full ? (d.period === "M" ? 6 : 4) : 1)) out.push({date:x, text:`Déclarer le ${periodName(x, d.period)}`});
+    if (d.expires) out.push({date:d.expires, text:"Fin de validité de la carte"});
+    return out;
+  }
   if (d.filed){ if (i.receipt) out.push({date:i.receipt, text:"Renouveler le récépissé"}); return out; }
-  out.push({date:i.prep, text:"Commencer le dossier"});
-  if (d.lead > 30) out.push({date:addDays(d.expires,-30), text:"Plus qu'un mois : déposer"});
+  out.push({date:i.prep, text:t.bank ? "Voir la nouvelle carte avec la banque" : "Commencer le dossier"});
+  if (d.lead > 30) out.push({date:addDays(d.expires,-30), text:t.bank ? "La carte expire dans un mois" : "Plus qu'un mois : déposer"});
   out.push({date:d.expires, text:"Expiration"});
   if (i.limit) out.push({date:i.limit, text:"Dernier jour du délai légal"});
   return out;
 }
-const upcoming = docs => docs.flatMap(d => milestones(d).map(m => ({...m, d}))).filter(m => diff(m.date, todayStr()) >= 0).sort((a,b) => a.date < b.date ? -1 : 1);
+const upcoming = (docs, full) => docs.flatMap(d => milestones(d, full).map(m => ({...m, d}))).filter(m => diff(m.date, todayStr()) >= 0).sort((a,b) => a.date < b.date ? -1 : 1);
 
 /* ===== Fichiers et agenda ===== */
 const inArtifact = !!(window.claude && window.claude.use);
@@ -288,7 +377,7 @@ const icsText = s => String(s).replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").r
 const fold = l => l.match(/.{1,60}/gu).join("\r\n ");
 function ics(docs){
   const stamp = new Date().toISOString().replace(/[-:]/g,"").slice(0,15) + "Z";
-  const ev = upcoming(docs).map(m => ["BEGIN:VEVENT", `UID:${m.d.id}-${compact(m.date)}@diaspofolio`, `DTSTAMP:${stamp}`,
+  const ev = upcoming(docs, true).map(m => ["BEGIN:VEVENT", `UID:${m.d.id}-${compact(m.date)}@diaspofolio`, `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${compact(m.date)}`, `DTEND;VALUE=DATE:${compact(addDays(m.date,1))}`,
     fold("SUMMARY:" + icsText(`DiaspoFolio : ${m.text} (${m.d.alias})`)),
     "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:DiaspoFolio","TRIGGER:PT9H","END:VALARM","END:VEVENT"].join("\r\n"));
@@ -309,10 +398,26 @@ function ring(d){
   </svg>
   <div class="mid"><div class="num ${/^\d/.test(i.big) && i.big.length < 5 ? "" : "word"}">${esc(i.big)}</div><div class="small muted">${esc(i.unit)}</div></div></div>`;
 }
-const header = () => `<header class="top"><div class="brand">Diaspo<i>Folio</i></div>${premiumOK ? `<span class="pill">Premium</span>` : `<button class="ghost" data-act="paywall">Passer Premium</button>`}</header>`;
+const header = () => `<header class="top"><div class="brand">Diaspo<i>Folio</i></div>${premiumOK ? `<span class="pill">Premium</span>` : `<button data-act="paywall">Version Premium</button>`}</header>`;
 const demoBar = () => state.docs.some(d => d.demo) ? `<div class="notice row"><span>Vous voyez des documents d'exemple.</span><button class="ghost" data-act="cleardemo">Effacer</button></div>` : "";
 const warnStore = () => storageOK ? "" : `<div class="notice">Ce navigateur bloque l'enregistrement : vos données seront perdues à la fermeture. Sortez de la navigation privée.</div>`;
-const docRow = d => { const i = info(d); return `<a class="btn docbtn" href="#doc-${d.id}"><span><span>${esc(d.alias)}</span><span class="small muted">${esc(TYPES[d.type].label)}${d.expires ? " · " + fmt(d.expires, {day:"2-digit",month:"2-digit",year:"numeric"}) : ""}</span></span><span class="pill ${i.tone === "filed" ? "" : i.tone}">${i.label}</span></a>`; };
+const short = v => fmt(v, {day:"2-digit", month:"2-digit", year:"numeric"});
+function card(d, link){
+  const t = TYPES[d.type], i = info(d);
+  const issuer = d.issuer || defaultIssuer(d.type) || (t.bank ? "Ma banque" : "DiaspoFolio");
+  const flag = /maroc/i.test(issuer) ? "MA" : /togo/i.test(issuer) ? "TG" : "";
+  const title = d.type === "autre" && d.title ? d.title : t.card;
+  const exp = t.noExpiry ? "Sans échéance" : t.ae && !d.expires ? "Sans date" : t.bank ? d.expires.slice(5,7) + "/" + d.expires.slice(0,4) : short(d.expires);
+  const small = d.filed ? "" : i.days === null ? "à jour" : i.decl ? (i.days >= 0 ? "j pour déclarer" : "j de retard") : i.days >= 0 ? "jours restants" : "jours de retard";
+  const tag = link ? "a" : "div";
+  return `<${tag} class="dcard t-${d.type}" ${link ? `href="#doc-${d.id}"` : ""}>${flag ? `<span class="cflag f-${flag}"></span>` : ""}
+    <div class="chead"><span class="cissuer">${esc(issuer)}</span>${t.bank ? `<span class="chipset" aria-hidden="true"></span>` : ""}</div>
+    <div class="chead" style="display:block"><div class="ctitle">${esc(title)}</div><div class="calias">${esc(d.alias)}</div></div>
+    <div class="cgrid"><div><small>${t.fem ? "Délivrée" : "Délivré"} le</small><b>${d.issued ? short(d.issued) : "—"}</b></div><div><small>Expire${t.bank ? "" : " le"}</small><b>${exp}</b></div>
+      <div class="cdays"><b>${d.filed ? "⋯" : i.days === null ? "✓" : Math.abs(i.days)}</b><small>${small}</small></div></div>
+    <div class="cbar"><i style="width:${Math.round(i.frac*100)}%"></i></div>
+    <div class="cfoot"><span class="cstat ${i.tone}">${i.label}</span><span>Suivi DiaspoFolio · non officiel</span></div></${tag}>`;
+}
 const timeRow = m => `<div class="time"><div class="date">${fmt(m.date,{day:"numeric"})}<small>${fmt(m.date,{month:"short"})} ${m.date.slice(2,4)}</small></div><div><h3>${esc(m.text)}</h3><a class="small" href="#doc-${m.d.id}">${esc(m.d.alias)}</a></div></div>`;
 
 function vOnboard(){
@@ -335,48 +440,65 @@ function vOnboard(){
 }
 function vHome(){
   const docs = sorted();
-  if (!docs.length) return `${header()}${warnStore()}<div class="card stack"><h2>Aucun document suivi</h2><p>Ajoutez votre carte de séjour ou votre passeport pour voir son cycle de vie et ses échéances.</p><button class="primary" data-act="add">Ajouter un document</button></div>`;
+  if (!docs.length) return `${header()}${warnStore()}<div class="card stack"><h2>Aucun document suivi</h2><p>Ajoutez votre carte de séjour, votre passeport ou votre carte bancaire pour voir son échéance.</p><button class="primary" data-act="add">Ajouter un document</button></div>`;
   const d = docs.find(x => x.id === heroId) || docs[0], i = info(d), up = upcoming(docs).slice(0,5);
   return `${header()}${warnStore()}${demoBar()}
   <p class="muted small">${esc(fmt(todayStr(),{weekday:"long",day:"numeric",month:"long"}))}</p>
-  <section class="hero"><h1>${esc(d.alias)}</h1><span class="pill ${i.tone === "filed" ? "" : i.tone}">${i.label}</span>${ring(d)}<p><b>${esc(i.next)}</b></p>
-    <a class="btn primary" href="#doc-${d.id}">Voir le suivi</a></section>
-  ${docs.length > 1 ? `<div class="strip">${docs.map(x => { const k = info(x); return `<button class="chip" data-act="hero" data-id="${x.id}" aria-pressed="${x.id === d.id}"><b>${k.days === null ? "✓" : x.filed ? "⋯" : k.days}</b><span>${esc(x.alias)}</span></button>`; }).join("")}</div>` : ""}
+  ${card(d, true)}
+  <section class="hero"><p><b>${esc(i.next)}</b></p><a class="btn primary" href="#doc-${d.id}">Voir le suivi</a></section>
+  ${docs.length > 1 ? `<div class="strip" style="padding:4px">${docs.map(x => { const k = info(x); return `<button class="mini t-${x.type}" data-act="hero" data-id="${x.id}" aria-pressed="${x.id === d.id}"><b>${x.filed ? "⋯" : k.days === null ? "✓" : k.days}</b><span>${esc(x.alias)}</span></button>`; }).join("")}</div>` : ""}
   ${up.length ? `<div class="card stack"><h2>À venir</h2>${up.map(timeRow).join("")}</div>` : ""}`;
 }
 function vDocs(){
   const n = state.docs.filter(d => !d.demo).length;
-  return `${header()}<div class="row"><h1>Documents</h1><button class="primary" data-act="add">Ajouter</button></div>${demoBar()}
+  return `${header()}<div class="row"><h1>Mes documents</h1><button class="primary" data-act="add">Ajouter</button></div>${demoBar()}
   ${premiumOK ? "" : `<p class="small muted">Version gratuite : ${Math.min(n,CONFIG.freeDocs)} sur ${CONFIG.freeDocs} documents utilisés.</p>`}
-  <div class="stack">${sorted().map(docRow).join("") || `<div class="card">Rien à suivre pour l'instant.</div>`}</div>
+  <div class="wallet">${sorted().map(d => card(d, true)).join("") || `<div class="card">Rien à suivre pour l'instant.</div>`}</div>
   ${state.docs.length > 1 ? `<button data-act="icsall">Tout ajouter à mon agenda${premiumOK ? "" : " (Premium)"}</button>` : ""}`;
 }
 function ficheFor(d){
   const t = TYPES[d.type], p = state.profile;
   if (!t.fiche) return null;
-  if (d.type === "sejour" && p.res !== "MA") return null;
+  if ((d.type === "sejour" || d.type === "autoent") && p.res !== "MA") return null;
   if (t.origin && p.origin !== t.origin) return null;
   return FICHES.find(f => f.id === t.fiche);
+}
+function pieces(d){
+  const f = ficheFor(d);
+  const all = [...(f ? f.items.map((text,k) => ({key:String(k), text})) : []), ...d.extra.map(x => ({key:x.id, text:x.text, own:true}))];
+  const done = all.filter(x => d.checks[x.key]).length;
+  const del = x => x.own ? `<button data-act="delpiece" data-id="${d.id}" data-v="${x.key}" aria-label="Retirer ${esc(x.text)}">Retirer</button>` : "";
+  const own = x => x.own ? `<br><span class="small muted">ajoutée par vous</span>` : "";
+  return `<div class="card stack"><div class="row"><h2>Pièces à réunir</h2><span class="pill">${done} / ${all.length}</span></div>
+    ${all.length ? `<div>${all.map(x => `<div class="piece">${premiumOK
+        ? `<label class="check"><input type="checkbox" id="ck-${x.key}" data-check="${x.key}" data-id="${d.id}" ${d.checks[x.key] ? "checked" : ""}><span>${esc(x.text)}${own(x)}</span></label>`
+        : `<div class="check" style="grid-template-columns:14px 1fr"><span aria-hidden="true">•</span><span>${esc(x.text)}${own(x)}</span></div>`}${del(x)}</div>`).join("")}</div>`
+      : `<p class="small muted">Aucune pièce pour ce document. Ajoutez celles que l'on vous demande.</p>`}
+    <form id="pieceform" class="addline" data-id="${d.id}" novalidate><input id="piece-new" maxlength="80" placeholder="Autre pièce à fournir" aria-label="Autre pièce à fournir"><button type="submit">Ajouter</button></form>
+    <p class="err" id="perr" role="alert"></p>
+    ${premiumOK || !all.length ? "" : `<button data-act="paywall">Cocher mes pièces (Premium)</button>`}
+    ${f ? `<a href="#fiche-${f.id}">Lire la fiche et ses sources</a>` : ""}</div>`;
 }
 function vDoc(id){
   const d = state.docs.find(x => x.id === id);
   if (!d) return vDocs();
-  const i = info(d), t = TYPES[d.type], f = ficheFor(d), ms = milestones(d), next = upcoming([d])[0];
-  const done = f ? f.items.filter((_,k) => d.checks[k]).length : 0;
+  const i = info(d), t = TYPES[d.type], ms = milestones(d), next = upcoming([d])[0];
+  const sj = state.docs.find(x => x.type === "sejour");
+  const renew = t.noExpiry || (t.ae && !d.expires) ? "" : `<div class="stack">${d.filed
+    ? `<button class="primary" data-act="renewed" data-id="${d.id}">J'ai reçu le nouveau document</button><button class="ghost" data-act="unfile" data-id="${d.id}">Annuler</button>`
+    : `<button data-act="file" data-id="${d.id}">${t.bank ? "J'ai demandé la nouvelle carte" : "J'ai déposé ma demande de renouvellement"}</button>`}</div>`;
+  const decl = i.decl ? `<div class="card stack"><h2>Déclaration ${d.period === "M" ? "mensuelle" : "trimestrielle"}</h2><p>${esc(i.decl.name)} : avant le ${fmt(i.decl.next)}.</p>
+    ${todayStr() >= i.decl.opens ? `<button class="primary" data-act="declared" data-id="${d.id}">J'ai déclaré</button>` : `<p class="small muted">Vous pourrez la marquer comme faite à partir du ${fmt(i.decl.opens)}.</p>`}
+    <p class="small muted">${sj ? `Votre statut dépend d'une carte de séjour valide. La vôtre (${esc(sj.alias)}) expire le ${fmt(sj.expires)}.` : "Pour un étranger, le statut dépend d'une carte de séjour valide. Suivez-la aussi."}</p></div>` : "";
   return `<div class="row"><a href="#docs">‹ Documents</a><button class="ghost" data-act="edit" data-id="${d.id}">Modifier</button></div>
-  <section class="hero"><h1>${esc(d.alias)}</h1><p class="small muted">${esc(t.label)}</p><span class="pill ${i.tone === "filed" ? "" : i.tone}">${i.label}</span>${ring(d)}<p><b>${esc(i.next)}</b></p></section>
-  ${t.noExpiry ? "" : `<div class="stack">${d.filed
-    ? `<button class="primary" data-act="renewed" data-id="${d.id}">J'ai reçu le nouveau document</button><button class="ghost" data-act="unfile" data-id="${d.id}">Annuler « demande déposée »</button>`
-    : `<button data-act="file" data-id="${d.id}">J'ai déposé ma demande de renouvellement</button>`}</div>
-  <div class="card stack"><h2>Cycle de vie</h2>${d.issued ? `<p class="small">Obtenu le ${fmt(d.issued)}. Expire le ${fmt(d.expires)}.</p>` : `<p class="small">Expire le ${fmt(d.expires)}. Ajoutez la date d'obtention pour un anneau exact.</p>`}
-    ${ms.map(m => timeRow({...m,d})).join("")}</div>
+  ${card(d, false)}
+  <p style="text-align:center"><b>${esc(i.next)}</b></p>
+  ${decl}${renew}
+  ${t.noExpiry ? "" : `<div class="card stack"><h2>Cycle de vie</h2><div class="hero">${ring(d)}</div>${ms.map(m => timeRow({...m,d})).join("")}</div>
   <div class="card stack"><h2>Rappels sur votre téléphone</h2><p class="small muted">Votre agenda vous préviendra, même application fermée. Il reçoit seulement le pseudo et les dates.</p>
     <button class="primary" data-act="ics" data-id="${d.id}" ${next ? "" : "disabled"}>Ajouter les rappels à mon agenda</button>
     ${next ? `<a class="btn" href="${gcal(next)}" target="_blank" rel="noopener">Google Agenda : prochain rappel</a>` : ""}</div>`}
-  ${f ? `<div class="card stack"><div class="row"><h2>Pièces à réunir</h2><span class="pill">${done} / ${f.items.length}</span></div>
-    ${premiumOK ? `<div>${f.items.map((x,k) => `<label class="check"><input type="checkbox" id="ck-${k}" data-check="${k}" data-id="${d.id}" ${d.checks[k] ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>`
-      : `<ul>${f.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul><button data-act="paywall">Cocher mes pièces (Premium)</button>`}
-    <a href="#fiche-${f.id}">Lire la fiche et ses sources</a></div>` : ""}
+  ${pieces(d)}
   <button class="ghost danger" data-act="del" data-id="${d.id}">Supprimer ce document</button>`;
 }
 function vFiches(){
@@ -414,10 +536,10 @@ function vSettings(){
   const sel = (key, label, opts) => `<label for="st-${key}">${label}<select id="st-${key}" data-profile="${key}">${opts.map(([v,l]) => `<option value="${v}" ${v === p[key] ? "selected" : ""}>${l}</option>`).join("")}</select></label>`;
   return `${header()}<h1>Réglages</h1>
   <div class="card stack"><h2>Ma situation</h2>${sel("res","Pays de résidence",[["MA","Maroc"],["XX","Autre pays"]])}${sel("origin","Pays d'origine",[["TG","Togo"],["XX","Autre pays"]])}</div>
-  <div class="card stack"><h2>Abonnement</h2>${premiumOK ? `<p>Premium actif jusqu'au ${fmt(premiumEnd())}.</p>` : `<p>Version gratuite : ${CONFIG.freeDocs} documents.</p><button class="primary" data-act="paywall">Passer Premium</button>`}</div>
+  <div class="card stack"><h2>Abonnement</h2>${premiumOK ? `<p>Premium actif ${premiumExp ? "jusqu'au " + fmt(premiumExp) : "à vie"}.</p><p class="small muted">${esc(state.premium.email)}</p>` : `<p>Version gratuite : ${CONFIG.freeDocs} documents.</p><button class="primary" data-act="paywall">Version Premium</button>`}</div>
   <div class="card stack"><h2>Sauvegarde</h2><p class="small muted">Vos données sont seulement dans ce navigateur. Gardez une copie avant de changer de téléphone ou d'effacer l'historique.</p><button data-act="export">Exporter mes données</button><button data-act="import">Restaurer une sauvegarde</button></div>
-  <div class="card stack"><h2>Confidentialité</h2><p class="small">Pas de compte, pas de serveur, pas de publicité, pas de mesure d'audience. N'écrivez jamais de numéro de pièce dans un pseudo.</p><button class="danger" data-act="wipe">Effacer toutes mes données</button></div>
-  <p class="small muted">DiaspoFolio, version MVP 0.1</p>`;
+  <div class="card stack"><h2>Confidentialité</h2><p class="small">Pas de compte, pas de serveur, pas de publicité, pas de mesure d'audience. L'e-mail et le code Premium restent aussi sur ce téléphone (et dans vos sauvegardes). N'écrivez jamais de numéro de pièce ou de carte.</p><button class="danger" data-act="wipe">Effacer toutes mes données</button></div>
+  <p class="small muted">DiaspoFolio, version MVP 0.2</p>`;
 }
 
 const ICONS = {
@@ -447,17 +569,32 @@ function render(){
 /* ===== Panneaux ===== */
 let toastT;
 function toast(msg){ document.querySelector(".toast")?.remove(); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); t.textContent = msg; document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 3500); }
-function sheet(html){ $("#layer").innerHTML = `<div class="sheetbg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; }
+function sheet(html){ document.querySelector(".toast")?.remove(); $("#layer").innerHTML = `<div class="sheetbg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; }
 const close = () => { $("#layer").innerHTML = ""; };
 const sheetHead = t => `<div class="row"><h2>${t}</h2><button class="ghost" data-act="close">Fermer</button></div>`;
 function showText(name, text){ sheet(`${sheetHead(esc(name))}<p class="small">Le téléchargement n'est pas disponible ici. Copiez ce texte et conservez-le.</p><textarea id="out" rows="8" readonly>${esc(text)}</textarea><button class="primary" data-act="copy">Copier</button>`); }
 
 function paywall(reason){
   sheet(`${sheetHead("DiaspoFolio Premium")}${reason ? `<p><b>${esc(reason)}</b></p>` : ""}
-  <ul><li>Documents illimités</li><li>Liste des pièces à cocher</li><li>Assistant basé sur les fiches</li><li>Tous les rappels dans l'agenda en une fois</li></ul>
-  <p class="small muted">Abonnement annuel${CONFIG.price ? " : " + esc(CONFIG.price) : ""}. Pour obtenir un code, contactez ${CONFIG.contact ? esc(CONFIG.contact) : "l'équipe DiaspoFolio"}.</p>
-  <label for="code">Code d'activation<input id="code" autocomplete="off" autocapitalize="characters" placeholder="DF-XXXX-XXXX-XXXX"></label>
-  <p class="err" id="codeerr" role="alert"></p><button class="primary" data-act="activate">Activer</button>`);
+  <ul><li>Documents illimités</li><li>Pièces à cocher</li><li>Assistant basé sur les fiches</li><li>Tous les rappels dans l'agenda en une fois</li></ul>
+  <p class="small muted">${CONFIG.price ? esc(CONFIG.price) + ". " : ""}Pour obtenir un code, contactez ${CONFIG.contact ? esc(CONFIG.contact) : "l'équipe DiaspoFolio"} et indiquez votre e-mail.</p>
+  <form id="licform" class="stack" novalidate>
+   <label for="email">Votre e-mail<span class="hint">Celui que vous avez donné à DiaspoFolio. Il reste sur ce téléphone.</span><input id="email" type="email" autocomplete="email" value="${esc(state.premium?.email || "")}"></label>
+   <label for="code">Code d'activation<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DF-XXXX-XXXX-XXXX-XXXX"></label>
+   <p class="err" id="codeerr" role="alert"></p><button class="primary" type="submit" id="actbtn">Activer</button>
+  </form>`);
+}
+async function activate(){
+  const email = $("#email").value, code = $("#code").value, err = m => { const x = $("#codeerr"); if (x) x.textContent = m; };
+  if (!/^\S+@\S+\.\S+$/.test(email.trim())) return err("Saisissez une adresse e-mail valide.");
+  if (normCode(code).length !== 16) return err("Le code compte 16 caractères après « DF- ».");
+  $("#actbtn").disabled = true; err("");
+  const got = await loadLicences();
+  let l; try { l = await findLicence(email, code); } catch (x) {}
+  if ($("#actbtn")) $("#actbtn").disabled = false;
+  if (!l) return err(got ? "E-mail ou code non reconnu. Vérifiez la saisie." : "Vérification impossible. Connectez-vous à Internet et réessayez.");
+  if (l.exp && diff(l.exp, todayStr()) < 0) return err(`Ce code a expiré le ${fmt(l.exp)}.`);
+  state.premium = {email:normEmail(email), code:normCode(code)}; save(); await checkPremium(); close(); render(); toast("Premium activé");
 }
 function addDoc(){
   if (!premiumOK && state.docs.filter(d => !d.demo).length >= CONFIG.freeDocs) return paywall(`La version gratuite suit ${CONFIG.freeDocs} documents.`);
@@ -465,42 +602,60 @@ function addDoc(){
 }
 function form(d, renewing){
   const type = d ? d.type : (state.profile.res === "MA" ? "sejour" : "passeport"), t = TYPES[type];
+  const y = +todayStr().slice(0,4), bm = d && !renewing && d.expires ? d.expires.slice(5,7) : "", by = d && !renewing && d.expires ? d.expires.slice(0,4) : "";
+  const years = Array.from({length:12}, (_,k) => String(y - 1 + k)); if (by && !years.includes(by)) years.unshift(by);
+  const opt = (v, l, sel) => `<option value="${v}" ${v === sel ? "selected" : ""}>${l}</option>`;
+  const issuer = d ? d.issuer : defaultIssuer(type);
   sheet(`${sheetHead(renewing ? "Nouvelles dates" : d ? "Modifier" : "Nouveau document")}
   <form id="docform" class="stack" data-id="${d ? d.id : ""}" novalidate>
-   <label for="f-type">Type<select id="f-type">${Object.entries(TYPES).map(([k,v]) => `<option value="${k}" ${k === type ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select></label>
+   <label for="f-type">Type<select id="f-type">${Object.entries(TYPES).map(([k,v]) => opt(k, esc(v.label), type)).join("")}</select></label>
+   <div id="titlewrap" ${type === "autre" ? "" : "hidden"}><label for="f-title">Nom du document<input id="f-title" maxlength="30" placeholder="ex. Contrat de bail" value="${d ? esc(d.title) : ""}"></label></div>
+   <label for="f-issuer"><span id="issuerlabel">${t.bank ? "Nom de la banque" : "Pays ou organisme émetteur"}</span><input id="f-issuer" maxlength="30" value="${esc(issuer)}" ${d ? "" : 'data-auto="1"'}></label>
    <label for="f-alias">Pseudo<span class="hint">Un nom que vous seul comprenez. Jamais de numéro.</span><input id="f-alias" maxlength="32" placeholder="ex. ${t.ex}" value="${d ? esc(d.alias) : ""}"></label>
-   <label for="f-issued">Date d'obtention<span class="hint">Facultative</span><input id="f-issued" type="date" value="${d && !renewing ? d.issued : ""}"></label>
-   <div id="expwrap" class="stack" ${t.noExpiry ? "hidden" : ""}>
-    <label for="f-expires">Date d'expiration<input id="f-expires" type="date" value="${d && !renewing ? d.expires : ""}"></label>
-    <label for="f-lead">Me prévenir combien de jours avant ?<input id="f-lead" type="number" inputmode="numeric" min="0" max="730" value="${d ? d.lead : t.lead}"></label>
-   </div>
+   <label for="f-issued">Date de délivrance<span class="hint">Facultative</span><input id="f-issued" type="date" value="${d && !renewing ? d.issued : ""}"></label>
+   <div id="expwrap" ${t.noExpiry || t.bank ? "hidden" : ""}><label for="f-expires">Date d'expiration<span class="hint" id="exphint" ${t.ae ? "" : "hidden"}>Laissez vide si votre carte n'en porte pas.</span><input id="f-expires" type="date" value="${d && !renewing && !t.bank ? d.expires : ""}"></label></div>
+   <div id="bankwrap" ${t.bank ? "" : "hidden"}><div class="two"><label for="f-month">Expire : mois<select id="f-month">${opt("","Mois",bm)}${Array.from({length:12},(_,k) => opt(pad(k+1), pad(k+1), bm)).join("")}</select></label><label for="f-year">Année<select id="f-year">${opt("","Année",by)}${years.map(v => opt(v,v,by)).join("")}</select></label></div></div>
+   <div id="aewrap" ${t.ae ? "" : "hidden"}><label for="f-period">Déclaration du chiffre d'affaires<select id="f-period">${opt("T","Trimestrielle",d?.period || "T")}${opt("M","Mensuelle",d?.period || "T")}</select></label></div>
+   <div id="leadwrap" ${t.noExpiry ? "hidden" : ""}><label for="f-lead">Me prévenir combien de jours avant l'expiration ?<input id="f-lead" type="number" inputmode="numeric" min="0" max="730" value="${d ? d.lead : t.lead}"></label></div>
    <p class="err" id="ferr" role="alert"></p>
    <button class="primary" type="submit">Enregistrer</button>
   </form>`);
 }
 function submitDoc(f){
   const id = f.dataset.id, type = $("#f-type").value, t = TYPES[type];
-  const alias = $("#f-alias").value.trim(), issued = $("#f-issued").value, expires = t.noExpiry ? "" : $("#f-expires").value;
-  const fail = m => { $("#ferr").textContent = m; };
+  const alias = $("#f-alias").value.trim(), issuer = $("#f-issuer").value.trim(), title = type === "autre" ? $("#f-title").value.trim() : "";
+  const issued = $("#f-issued").value, m = $("#f-month").value, yy = $("#f-year").value;
+  const expires = t.noExpiry ? "" : t.bank ? (m && yy ? monthEnd(+yy, +m) : "") : $("#f-expires").value;
+  const fail = x => { $("#ferr").textContent = x; };
   if (!alias) return fail("Donnez un pseudo au document.");
-  if (/\d{5,}/.test(alias.replace(/[\s.\-\/]/g,""))) return fail("Ce pseudo ressemble à un numéro de pièce. Choisissez un nom sans numéro.");
-  if (!t.noExpiry && !isDate(expires)) return fail("Indiquez la date d'expiration.");
-  if (issued && expires && diff(expires, issued) <= 0) return fail("L'expiration doit suivre la date d'obtention.");
+  if ([alias, issuer, title].some(looksLikeNumber)) return fail("Un champ ressemble à un numéro de pièce ou de carte. Retirez-le.");
+  if (t.bank && !issuer) return fail("Indiquez le nom de la banque.");
+  if (!t.noExpiry && !t.ae && !isDate(expires)) return fail("Indiquez la date d'expiration.");
+  if (issued && expires && diff(expires, issued) <= 0) return fail("L'expiration doit suivre la date de délivrance.");
   const old = state.docs.find(x => x.id === id);
   const renewed = old && (old.expires !== expires || old.type !== type);
-  const doc = {id:old ? old.id : newId(), type, alias, issued, expires, lead:parseInt($("#f-lead").value,10) || 0,
-    filed:old && !renewed ? old.filed : "", checks:old && !renewed ? old.checks : {}, demo:false};
+  const period = $("#f-period").value;
+  const doc = {id:old ? old.id : newId(), type, alias, issuer, title, issued, expires, lead:parseInt($("#f-lead").value,10) || 0, period,
+    declared:old && old.type === type && old.period === period ? old.declared : "",
+    filed:old && !renewed ? old.filed : "", checks:old && !renewed ? old.checks : {}, extra:old ? old.extra : [], demo:false};
   if (old) state.docs = state.docs.map(x => x.id === id ? doc : x);
   else state.docs = [...state.docs.filter(x => !x.demo), doc];
   heroId = doc.id; save(); close(); toast("Document enregistré");
   if (route() === "doc-" + doc.id) render(); else location.hash = "doc-" + doc.id;
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
+function addPiece(f){
+  const d = state.docs.find(x => x.id === f.dataset.id), text = $("#piece-new").value.trim();
+  if (!d || !text) return;
+  if (looksLikeNumber(text)) { $("#perr").textContent = "N'écrivez pas de numéro de pièce ou de carte."; return; }
+  d.extra.push({id:"x" + newId().slice(1), text}); save(); const y = scrollY; render(); scrollTo(0,y); $("#piece-new")?.focus({preventScroll:true});
+}
 function demo(){
-  const t = todayStr();
+  const t = todayStr(), base = {filed:"", declared:"", period:"T", checks:{}, extra:[], title:"", demo:true};
   state.docs = [
-    {id:"demo1", type:"sejour", alias:"CS M.F 94", issued:addDays(t,-320), expires:addDays(t,45), lead:90, filed:"", checks:{}, demo:true},
-    {id:"demo2", type:"passeport", alias:"Passeport bleu", issued:addDays(t,-1400), expires:addDays(t,426), lead:180, filed:"", checks:{}, demo:true}];
+    {...base, id:"demo1", type:"sejour", alias:"CS M.F 94", issuer:"Royaume du Maroc", issued:addDays(t,-320), expires:addDays(t,45), lead:90},
+    {...base, id:"demo2", type:"autoent", alias:"AE Rabat", issuer:"Royaume du Maroc", issued:addDays(t,-200), expires:"", lead:60},
+    {...base, id:"demo3", type:"bancaire", alias:"Compte courant", issuer:"Ma banque", issued:"", expires:monthEnd(+t.slice(0,4)+1, 8), lead:60}];
 }
 function confirmSheet(title, text, act, id){ sheet(`${sheetHead(title)}<p>${text}</p><button class="primary" data-act="${act}" data-id="${id || ""}">Confirmer</button><button data-act="close">Annuler</button>`); }
 
@@ -524,13 +679,8 @@ document.addEventListener("click", async e => {
   else if (a === "cleardemo"){ state.docs = state.docs.filter(x => !x.demo); save(); if (route() === "home") render(); else location.hash = "home"; }
   else if (a === "ics" && d) saveFile("diaspofolio-rappels.ics", ics([d]), "text/calendar;charset=utf-8");
   else if (a === "icsall"){ if (!premiumOK) paywall("L'export groupé fait partie de Premium."); else saveFile("diaspofolio-rappels.ics", ics(state.docs), "text/calendar;charset=utf-8"); }
-  else if (a === "activate"){
-    const code = $("#code").value; b.disabled = true;
-    let ok = false; try { ok = CONFIG.codeHashes.includes(await hashCode(code)); } catch (x) {}
-    b.disabled = false;
-    if (!ok){ $("#codeerr").textContent = "Code non reconnu. Vérifiez la saisie."; return; }
-    state.premium = {code:normCode(code), since:todayStr()}; save(); await checkPremium(); close(); render(); toast("Premium activé pour un an");
-  }
+  else if (a === "declared" && d){ d.declared = declaration(d).next; save(); render(); toast("Déclaration notée"); }
+  else if (a === "delpiece" && d){ d.extra = d.extra.filter(x => x.id !== v); delete d.checks[v]; save(); const y = scrollY; render(); scrollTo(0,y); }
   else if (a === "qa"){ $("#answers").innerHTML = answerCard(QA[+v]); $("#answers").scrollIntoView({behavior:"smooth", block:"center"}); }
   else if (a === "export") saveFile("diaspofolio-sauvegarde.json", JSON.stringify(state, null, 1), "application/json");
   else if (a === "import") sheet(`${sheetHead("Restaurer une sauvegarde")}<p class="small">La sauvegarde remplace les données actuelles.</p><label for="imp-file">Fichier de sauvegarde<input id="imp-file" type="file" accept=".json,application/json"></label><label for="imp-text">Ou collez son contenu<textarea id="imp-text" rows="5"></textarea></label><p class="err" id="imperr" role="alert"></p><button class="primary" data-act="doimport">Restaurer</button>`);
@@ -539,23 +689,28 @@ document.addEventListener("click", async e => {
     catch (x) { $("#imperr").textContent = "Ce contenu n'est pas une sauvegarde DiaspoFolio."; }
   }
   else if (a === "wipe") confirmSheet("Tout effacer ?", "Documents, réglages et abonnement seront supprimés de ce téléphone.", "dowipe");
-  else if (a === "dowipe"){ try { localStorage.removeItem(KEY); } catch (x) {} state = blank(); premiumOK = false; obStep = 0; close(); history.replaceState(null,"","#home"); render(); }
+  else if (a === "dowipe"){ try { localStorage.removeItem(KEY); } catch (x) {} state = blank(); premiumOK = false; premiumExp = ""; obStep = 0; close(); history.replaceState(null,"","#home"); render(); }
   else if (a === "copy"){ const o = $("#out"); navigator.clipboard.writeText(o.value).then(() => toast("Copié"), () => o.select()); }
 });
-document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "docform") submitDoc(e.target); });
-document.addEventListener("input", e => { if (e.target.id === "ask") $("#answers").innerHTML = answers(e.target.value); });
+document.addEventListener("submit", e => { e.preventDefault(); const id = e.target.getAttribute("id"); if (id === "docform") submitDoc(e.target); else if (id === "pieceform") addPiece(e.target); else if (id === "licform") activate(); });
+document.addEventListener("input", e => { if (e.target.id === "f-issuer") delete e.target.dataset.auto; if (e.target.id === "ask") $("#answers").innerHTML = answers(e.target.value); });
 document.addEventListener("change", async e => {
   const el = e.target;
   if (el.dataset.profile){ state.profile[el.dataset.profile] = el.value; save(); }
   else if (el.dataset.check !== undefined){ const d = state.docs.find(x => x.id === el.dataset.id); if (d){ d.checks[el.dataset.check] = el.checked; save(); const y = scrollY; render(); scrollTo(0,y); $("#ck-" + el.dataset.check)?.focus({preventScroll:true}); } }
-  else if (el.id === "f-type"){ const t = TYPES[el.value]; $("#expwrap").hidden = !!t.noExpiry; $("#f-lead").value = t.lead; $("#f-alias").placeholder = "ex. " + t.ex; }
+  else if (el.id === "f-type"){ const t = TYPES[el.value];
+    $("#expwrap").hidden = !!(t.noExpiry || t.bank); $("#bankwrap").hidden = !t.bank; $("#aewrap").hidden = !t.ae; $("#exphint").hidden = !t.ae;
+    $("#leadwrap").hidden = !!t.noExpiry; $("#titlewrap").hidden = el.value !== "autre";
+    $("#issuerlabel").textContent = t.bank ? "Nom de la banque" : "Pays ou organisme émetteur";
+    const iss = $("#f-issuer"); if (iss.dataset.auto) iss.value = defaultIssuer(el.value);
+    $("#f-lead").value = t.lead; $("#f-alias").placeholder = "ex. " + t.ex; }
   else if (el.id === "imp-file" && el.files[0]) $("#imp-text").value = await el.files[0].text();
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 addEventListener("hashchange", () => { close(); render(); window.scrollTo(0,0); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#layer").firstChild) render(); });
 
-load(); render(); checkPremium().then(() => { if (premiumOK) render(); });
+load(); render(); loadLicences().then(checkPremium).then(() => { if (premiumOK && !$("#layer").firstChild) render(); });
 </script>
 
 <script>if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
