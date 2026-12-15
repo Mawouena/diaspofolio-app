@@ -1,38 +1,46 @@
-DiaspoFolio MVP 0.3 : installer l'application sur le téléphone
+DiaspoFolio MVP 0.4 : installer l'application sur le téléphone
 
 METTRE EN LIGNE AVEC GITHUB PAGES (une seule fois, environ 10 minutes)
 1. Décompressez le zip.
-2. Sur github.com : "+", "New repository". Nom : diaspofolio-app. Visibilité : Public. "Create repository".
+2. Sur github.com : "+", "New repository". Nom : diaspofolio. Visibilité : Public. "Create repository".
 3. "uploading an existing file", glissez TOUS les fichiers décompressés, "Commit changes".
 4. "Settings", "Pages". Source : "Deploy from a branch", branche main, dossier / (root). "Save".
-5. Après 1 à 3 minutes : https://mawouena.github.io/diaspofolio-app/
+5. Après 1 à 3 minutes : https://mawouena.github.io/diaspofolio/
+   (Le dépôt est public : ne mettez jamais dedans la console admin ni votre registre de codes.)
 
 INSTALLER
 Android (Chrome) : menu à trois points, "Installer l'application" (ou "Ajouter à l'écran d'accueil").
 iPhone (Safari) : bouton Partager, "Sur l'écran d'accueil".
-Ouvrez ensuite par l'icône : la fenêtre "Le saviez-vous" s'affiche à chaque ouverture.
-Si vous aviez déjà installé la 0.2 : ouvrez l'application, fermez-la, puis rouvrez-la.
+Si une ancienne version est déjà installée : ouvrez l'application, fermez-la, puis rouvrez-la.
+Les données d'une version précédente sont conservées.
+
+NOUVEAUTÉS DE LA 0.4
+- Parcours d'accueil en 17 écrans : bienvenue, vie privée et consentement, pour qui, objectifs,
+  chiffres officiels, batterie de sérénité, premier document, formules.
+- Calendrier, bouton + central (document, objectif, question, amélioration, proche, code de suivi).
+- Suivi des proches sur le même téléphone, avec code de suivi à partager (copie, pas de synchronisation).
+- Points : un bon de 3 mois de Premium offerts quand le seuil est atteint.
+- Français et English (Réglages, ou premier écran).
 
 VOS LIENS, PRIX, CONTACT ET RÉCOMPENSE : fichier config.json
 Modifiez-le directement sur GitHub (icône crayon), puis "Commit changes".
-  "prix": "50 DH par an"
+  "prixMensuel": "50 DH" et "prixAnnuel": "500 DH" (tant qu'ils sont vides : "Tarif bientôt annoncé")
   "liens": "groupe", "chaine", "facebook"... : adresses complètes commençant par https://
-  "recompense": nombre de points et pourcentage de réduction
+  "recompense": "points" (seuil) et "moisOfferts" (nombre de mois de Premium offerts)
+  "temoignages": [{"texte": "...", "auteur": "Prénom, ville"}] : seulement de vrais avis, avec accord
 Tant qu'un lien est vide, le bouton affiche "bientôt".
 
-OUVRIR L'ENTRAIDE EN LIGNE (questions visibles par tous après validation)
-1. Créez un compte et un projet sur supabase.com.
-2. "SQL Editor" : collez le contenu de supabase-entraide.sql, "Run".
-3. Dans les réglages API du projet, copiez l'URL (https://xxxx.supabase.co) et la clé publique
-   ("publishable" ou "anon"). JAMAIS la clé "secret" ou "service_role".
-4. Dans config.json : "entraide": {"url": "...", "cle": "..."}.
-5. Pour valider : "Table Editor", table questions ou reponses, mettez statut = publie.
+OUVRIR L'ENTRAIDE EN LIGNE ET LES STATISTIQUES ANONYMES
+Suivez le guide "DiaspoFolio - base Supabase.sql" (à coller dans le SQL Editor de Supabase).
+Il crée les tables questions, reponses et stats. Puis dans config.json :
+  "entraide": {"url": "https://xxxx.supabase.co", "cle": "sb_publishable_..."}
+JAMAIS la clé "secret" ni "service_role".
+Pour valider un message : "Table Editor", table questions ou reponses, statut = publie (ou refuse).
 Sans cette étape, l'application prépare le message et la personne vous le transmet
 (remplissez "contactWhatsApp" ou "formulaire" dans config.json).
 
 PUBLIER DES ACTUALITÉS, AFFICHES ET VIDÉOS
 Console admin, partie 3 : ouvrez actus.json, ajoutez, téléchargez, remplacez-le sur GitHub.
-Pour une affiche ou une vidéo (mp4), déposez aussi le fichier sur GitHub et indiquez son nom.
 Vidéo courte et légère (moins de 20 Mo).
 
 VENDRE UN ACCÈS PREMIUM
@@ -40,6 +48,11 @@ VENDRE UN ACCÈS PREMIUM
 2. E-mail, durée, "Créer le code", envoyez le message à la personne.
 3. "Télécharger licences.json", puis remplacez-le sur GitHub.
 4. Sauvegardez le registre.
+Pour offrir les mois gagnés avec les points : créez un code de la même façon (3 mois).
+
+AVANT UN LANCEMENT PUBLIC
+- Faites relire la politique de confidentialité par un juriste (loi 09-08, CNDP).
+- Remplissez les prix et vos liens, ajoutez de vrais témoignages seulement.
 
 MISE À JOUR DE L'APPLICATION PLUS TARD
 N'écrasez PAS vos fichiers config.json, actus.json et licences.json avec ceux d'un nouveau zip.

@@ -1,4 +1,4 @@
-const CACHE = "diaspofolio-b9fecd121d";
+const CACHE = "diaspofolio-f8eb28b85d";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "licences.json", "config.json", "actus.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("diaspofolio-") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));

@@ -1,5 +1,4 @@
 {
- "prix": "",
  "contact": "",
  "liens": {
   "groupe": "",
@@ -17,6 +16,9 @@
  },
  "recompense": {
   "points": 200,
-  "reduction": 10
- }
+  "moisOfferts": 3
+ },
+ "prixMensuel": "",
+ "prixAnnuel": "",
+ "temoignages": []
 }
